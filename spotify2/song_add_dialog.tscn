@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://deq3r2gax58tt"]
+
+[ext_resource type="Texture2D" uid="uid://cwwofl2w4dbgu" path="res://icon.svg" id="1_hkcoh"]
+[ext_resource type="Script" uid="uid://116arb47mxrx" path="res://song_add_dialog.gd" id="1_n3bfg"]
+[ext_resource type="Script" uid="uid://bhos4tpg7ojtu" path="res://IconSelect.gd" id="2_n3bfg"]
+[ext_resource type="Script" uid="uid://oeebeosv7qb3" path="res://PathSet.gd" id="3_n3cfj"]
+[ext_resource type="Script" uid="uid://bkndodfmkpgt0" path="res://IconPreview.gd" id="4_asab4"]
+[ext_resource type="Texture2D" uid="uid://c2bfv3nbcmx4h" path="res://background.png" id="6_asab4"]
+
+[sub_resource type="GDScript" id="GDScript_asab4"]
+script/source = "extends FileDialog
+
+
+func _on_button_2_pressed() -> void:
+	set_visible(true)
+"
+
+[node name="SongAddDialog" type="Node2D"]
+z_index = 1
+script = ExtResource("1_n3bfg")
+
+[node name="Title" type="TextEdit" parent="."]
+offset_left = 200.0
+offset_top = 19.0
+offset_right = 660.0
+offset_bottom = 54.0
+placeholder_text = "Title"
+
+[node name="Artist" type="TextEdit" parent="."]
+offset_left = 199.0
+offset_top = 66.0
+offset_right = 659.0
+offset_bottom = 102.0
+placeholder_text = "Artist
+"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Open a File"
+position = Vector2i(0, 36)
+ok_button_text = "Open"
+file_mode = 0
+access = 1
+script = SubResource("GDScript_asab4")
+
+[node name="FileDialog2" type="FileDialog" parent="."]
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+access = 1
+script = ExtResource("2_n3bfg")
+
+[node name="SetIcon" type="Button" parent="."]
+offset_left = 199.0
+offset_top = 114.0
+offset_right = 297.0
+offset_bottom = 145.0
+text = "Add Picture
+"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(493, 259)
+texture = ExtResource("1_hkcoh")
+script = ExtResource("4_asab4")
+
+[node name="SetSong" type="Button" parent="."]
+offset_left = 199.0
+offset_top = 156.0
+offset_right = 296.0
+offset_bottom = 187.0
+text = "Set filepath"
+script = ExtResource("3_n3cfj")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Create" type="Button" parent="."]
+offset_left = 201.0
+offset_top = 239.0
+offset_right = 209.0
+offset_bottom = 247.0
+text = "ADD SONG!"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -1
+offset_left = 182.0
+offset_top = -2.0
+offset_right = 700.0
+offset_bottom = 361.0
+mouse_filter = 2
+texture = ExtResource("6_asab4")
+
+[connection signal="file_selected" from="FileDialog" to="SetSong" method="_on_file_dialog_file_selected"]
+[connection signal="file_selected" from="FileDialog2" to="Sprite2D" method="_on_file_dialog_2_file_selected"]
+[connection signal="pressed" from="SetIcon" to="FileDialog2" method="_on_button_pressed"]
+[connection signal="pressed" from="SetSong" to="FileDialog" method="_on_button_2_pressed"]
+[connection signal="pressed" from="Create" to="." method="_on_create_pressed"]

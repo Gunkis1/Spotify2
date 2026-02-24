@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dbaa0402qgjut"
+path="res://.godot/imported/i wish i could make a song longer than 30 seconds.wav-2b745c09ffbe5a2ef4c1330c7e06759c.sample"
+
+[deps]
+
+source_file="res://i wish i could make a song longer than 30 seconds.wav"
+dest_files=["res://.godot/imported/i wish i could make a song longer than 30 seconds.wav-2b745c09ffbe5a2ef4c1330c7e06759c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
