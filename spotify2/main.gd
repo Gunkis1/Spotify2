@@ -3,6 +3,7 @@ var making = false
 var ihn = preload("res://SongGUI.tscn")
 var thing
 signal done
+#this is a comment made for testing the github repo and my laptop lol
 func loader():
 	var file = FileAccess.open("user://savefile.save", FileAccess.READ)
 	var output = file.get_var(true)
